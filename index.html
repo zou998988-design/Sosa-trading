@@ -15,6 +15,19 @@ footer{color:#63798a;font-size:12px;text-align:center;padding:20px}canvas{width:
 <header><h1>Sosa <span>Trading</span></h1><div class="sub">交易复盘体系 · 94 笔成交 · 数据来自交割单 FIFO 配对（不含手续费）</div><div class="datebar"><span>数据区间：<b>2026-12-11 至 2026-12-23</b></span><span>更新日期：<b>2026-12-23</b></span></div></header>
 <main>
 <div class="grid" id="kpis"></div>
+<h2>当前持仓</h2><div class="secsub">截图时点 2026-12-23 22:54 · 现价自动刷新（CoinGecko），失败显示截图数值 · 提醒线 ETH≥1590 / BTC≥48500 · 地板 4850</div>
+<div class="grid">
+<div class="card"><div class="k">ETH 空 1.02（均价 1524.82）· 现价 <span id="ethp">1494.51</span></div><div class="v pos" id="ethpnl">+32.83</div><div style="font-size:13px;color:#b9c9d6;line-height:1.8">0.52 @ 1528.43 · +18.61（+2.30%）<br>0.50 @ 1521.07 · +14.22（+1.83%）<br>止损订单 1 个</div></div>
+<div class="card"><div class="k">BTC 空 0.026（均价 47260）· 现价 <span id="btcp">46524</span></div><div class="v pos" id="btcpnl">+20.90</div><div style="font-size:13px;color:#b9c9d6;line-height:1.8">0.01 @ 47513 · +10.57（+2.18%）<br>0.016 @ 47101.9 · +10.33（+1.33%）<br>止损订单 1 个</div></div>
+<div class="card"><div class="k">总浮盈（不含手续费）</div><div class="v pos" id="totpnl">+53.73</div><div style="font-size:13px;color:#b9c9d6" id="upd">更新于 2026-12-23 22:54 截图</div></div>
+</div>
+<script>async function refreshPos(){try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd');const d=await r.json();const b=d.bitcoin.usd,e=d.ethereum.usd;
+const ep=(1524.82-e)*1.02,bp=(47260-b)*0.026;
+document.getElementById('ethp').textContent=e.toFixed(2);document.getElementById('btcp').textContent=b.toFixed(0);
+const f=v=>(v>=0?'+':'')+v.toFixed(2);
+document.getElementById('ethpnl').textContent=f(ep);document.getElementById('btcpnl').textContent=f(bp);document.getElementById('totpnl').textContent=f(ep+bp);
+document.getElementById('upd').textContent='实时更新 '+new Date().toLocaleTimeString('zh-CN');}catch(_){}}
+refreshPos();setInterval(refreshPos,60000);</script>
 <h2>累计已实现盈亏曲线</h2><canvas id="curve" width="920" height="220"></canvas>
 <h2>按品种</h2><div id="bysym"></div>
 <h2>按日盈亏</h2><div class="secsub">日期范围：2026-12-11 至 2026-12-23（按平仓日期汇总）</div><div id="byday"></div>
@@ -29,7 +42,7 @@ footer{color:#63798a;font-size:12px;text-align:center;padding:20px}canvas{width:
 <li>频繁反手 + 过度交易：反手 14 次，12/13 单日 20 笔亏 −73.09。</li>
 <li>出场无计划：53 次平仓全部市价，5 个品种同时持有。</li>
 </ul>
-<div class="warn">⚠️ 存疑标注：FIFO 期末剩 0.01 BTC 空仓未配平（12/14 开仓），疑漏录一笔买入平仓或实际残仓，待核对。录屏最旧只到 12/11 中段，更早成交未覆盖；无时分，持仓时长无法计算。盈亏为毛盈亏，不含手续费。</div>
+
 </main>
 <footer>Sosa Trading · 数据区间 2026-12-11 至 2026-12-23 · 更新日期 2026-12-23 · 个人交易复盘记录，不构成投资建议 · DYOR</footer>
 <script>
