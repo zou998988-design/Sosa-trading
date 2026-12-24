@@ -30,8 +30,8 @@ footer{color:#93a1b5;font-size:12px;text-align:center;padding:20px}canvas{width:
 <div class="herolab"><span class="datepill">实盘开始 2026-12-11</span><span class="datepill">更新 2026-12-24</span></div></header>
 <main>
 <div class="capital"><div class="row"><div><div class="lab">当前净值估算 USD</div><div class="net" id="capnet">5,606.36</div></div><div class="ret"><div class="lab">收益率</div><div class="rv" id="capret">+11.42%</div></div></div><hr>
-<div class="capgrid"><div>本金</div><div class="r">5,000.00</div><div>累计盈亏</div><div class="r pos" id="capcum">+571.10</div><div>当前浮盈</div><div class="r pos" id="capfloat">+35.26</div><div>距 4,850 地板</div><div class="r pos" id="capbuf">+756.36</div></div>
-<div class="capnote">净值 = 本金 + 累计盈亏 + 当前浮盈（现价实时，每 60 秒刷新）</div></div>
+<div class="capgrid"><div>本金</div><div class="r">5,000.00</div><div>累计盈亏</div><div class="r pos" id="capcum">+571.10</div><div>当前浮盈</div><div class="r pos" id="capfloat">+35.26</div></div>
+</div>
 <div class="grid" id="kpis"></div>
 <h2>当前持仓</h2><div class="secsub">3 仓做多 · 已落袋一半 · 实时浮盈每 60 秒刷新</div>
 <div class="grid">
@@ -42,7 +42,7 @@ footer{color:#93a1b5;font-size:12px;text-align:center;padding:20px}canvas{width:
 </div>
 <script>
 const POS=[{id:'eth',cg:'ethereum',entry:1511.36,qty:0.5},{id:'btc',cg:'bitcoin',entry:47120.0,qty:0.011},{id:'bnb',cg:'binancecoin',entry:453.82,qty:1.32}];
-async function refreshPos(){try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=ethereum,bitcoin,binancecoin&vs_currencies=usd');const j=await r.json();let total=0;for(const p of POS){const px=j[p.cg].usd;const pnl=(px-p.entry)*p.qty;const pct=(px/p.entry-1)*100;total+=pnl;const e=document.getElementById(p.id+'pnl');e.textContent=(pnl>=0?'+':'')+pnl.toFixed(2);e.className='v '+(pnl>=0?'pos':'neg');document.getElementById(p.id+'price').textContent=px.toFixed(2);document.getElementById(p.id+'pct').textContent=(pct>=0?'+':'')+pct.toFixed(2)+'%';}const t=document.getElementById('totalpnl');t.textContent=(total>=0?'+':'')+total.toFixed(2);t.className='v '+(total>=0?'pos':'neg');const net=5000+571.10+total;document.getElementById('capnet').textContent=net.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const buf=net-4850;const be=document.getElementById('capbuf');be.textContent=(buf>=0?'+':'')+buf.toFixed(2);be.className='r '+(buf>=0?'pos':'neg');const cf=document.getElementById('capfloat');cf.textContent=(total>=0?'+':'')+total.toFixed(2);cf.className='r '+(total>=0?'pos':'neg');document.getElementById('posasof').textContent='实时更新 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});}catch(e){}}
+async function refreshPos(){try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=ethereum,bitcoin,binancecoin&vs_currencies=usd');const j=await r.json();let total=0;for(const p of POS){const px=j[p.cg].usd;const pnl=(px-p.entry)*p.qty;const pct=(px/p.entry-1)*100;total+=pnl;const e=document.getElementById(p.id+'pnl');e.textContent=(pnl>=0?'+':'')+pnl.toFixed(2);e.className='v '+(pnl>=0?'pos':'neg');document.getElementById(p.id+'price').textContent=px.toFixed(2);document.getElementById(p.id+'pct').textContent=(pct>=0?'+':'')+pct.toFixed(2)+'%';}const t=document.getElementById('totalpnl');t.textContent=(total>=0?'+':'')+total.toFixed(2);t.className='v '+(total>=0?'pos':'neg');const net=5000+571.10+total;document.getElementById('capnet').textContent=net.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const cf=document.getElementById('capfloat');cf.textContent=(total>=0?'+':'')+total.toFixed(2);cf.className='r '+(total>=0?'pos':'neg');document.getElementById('posasof').textContent='实时更新 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});}catch(e){}}
 refreshPos();setInterval(refreshPos,60000);
 </script>
 <h2>累计已实现盈亏曲线</h2><canvas id="curve" width="920" height="220"></canvas>
