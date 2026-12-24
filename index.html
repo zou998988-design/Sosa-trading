@@ -1,30 +1,30 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sosa Trading · 交易复盘体系</title><link rel="icon" type="image/svg+xml" href="avatar.svg"><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#17233b}
+<title>Sosa Trading · 交易复盘体系</title><link rel="icon" type="image/svg+xml" href="avatar.svg"><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b0f14;color:#e8edf3}
 header,main{max-width:760px;margin:auto;padding:20px 18px 0}main{padding-bottom:40px}
 .brand{display:flex;align-items:center;gap:14px}.avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #d9a441;flex:none}
-h1{margin:0;font-size:28px;letter-spacing:-.5px}.herolab{margin-top:26px;color:#5b6b82;font-size:15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.datepill{background:#e8edf3;color:#5b6b82;border-radius:999px;padding:5px 12px;font-size:13px}
+h1{margin:0;font-size:28px;letter-spacing:-.5px}.herolab{margin-top:26px;color:#93a1b5;font-size:15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.datepill{background:#1a2432;color:#c7d0dd;border-radius:999px;padding:5px 12px;font-size:13px}
 .hero{font-size:64px;font-weight:800;color:#159947;letter-spacing:-2px;line-height:1.1;margin:4px 0 14px;font-variant-numeric:tabular-nums}
-.caps{display:flex;gap:8px;flex-wrap:wrap}.cap{background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;color:#5b6b82;box-shadow:0 1px 3px rgba(20,40,80,.06)}.cap b{color:#17233b}
+.caps{display:flex;gap:8px;flex-wrap:wrap}.cap{background:#151d27;border-radius:999px;padding:8px 16px;font-size:14px;color:#93a1b5;box-shadow:none}.cap b{color:#fff}
 .capital{margin-top:18px;background:linear-gradient(135deg,#17130a,#050505 60%);border:1px solid #8a6d2f;border-radius:20px;padding:20px;color:#f3e5c3}
 .capital .lab{font-size:14px;color:#cbb27a}.capital .row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .net{font-size:42px;font-weight:800;color:#f0c75e;font-variant-numeric:tabular-nums}.ret{text-align:right}.ret .rv{font-size:28px;font-weight:800;color:#16c784}
 .capital hr{border:none;border-top:1px solid #4a3d1e;margin:16px 0}.capgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:15px}
 .capgrid .r{text-align:right;font-weight:700;color:#fff}.capgrid .pos{color:#16c784}.capnote{margin-top:14px;font-size:13px;color:#cbb27a}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
-.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 4px rgba(20,40,80,.06)}
+.card{background:#151d27;border-radius:16px;padding:16px;box-shadow:none}
 .k{color:#7a8799;font-size:13px}.v{font-size:26px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
-.pos{color:#159947}.neg{color:#e02b20}h2{margin:30px 0 10px;font-size:19px}.secsub{color:#7a8799;font-size:13px;margin:-4px 0 10px}
-.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.bar .lab{width:96px;flex:none;white-space:nowrap;color:#43536b}.bar .track{flex:1;height:16px;background:#e8edf3;border-radius:4px}.bar .fill{height:100%;border-radius:4px}.bar .num{width:86px;text-align:right}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;border-bottom:1px solid #edf0f4;text-align:right}th{color:#7a8799}td:first-child,th:first-child,td:nth-child(3),th:nth-child(3){text-align:left}td.date{white-space:nowrap}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}button{background:#fff;color:#43536b;border:1px solid #dde3ec;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}button.on{background:#17233b;color:#fff}
-footer{color:#93a1b5;font-size:12px;text-align:center;padding:20px}canvas{width:100%;height:220px;background:#fff;border-radius:16px;box-shadow:0 1px 4px rgba(20,40,80,.06)}
-.scroll{overflow-x:auto;background:#fff;border-radius:16px;padding:6px 10px;box-shadow:0 1px 4px rgba(20,40,80,.06)}
-.rulegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.rulecard{background:#fff;border-radius:16px;padding:12px;box-shadow:0 1px 4px rgba(20,40,80,.06)}
-.ric{font-size:20px}.rt{font-size:15px;font-weight:700;margin:4px 0 2px}.rd{font-size:12px;line-height:1.45;color:#5b6b82}
+.pos{color:#159947}.neg{color:#e02b20}h2{margin:30px 0 10px;font-size:19px}.secsub{color:#93a1b5;font-size:13px;margin:-4px 0 10px}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.bar .lab{width:96px;flex:none;white-space:nowrap;color:#c7d0dd}.bar .track{flex:1;height:16px;background:#1a2432;border-radius:4px}.bar .fill{height:100%;border-radius:4px}.bar .num{width:86px;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;border-bottom:1px solid #223041;text-align:right}th{color:#7a8799}td:first-child,th:first-child,td:nth-child(3),th:nth-child(3){text-align:left}td.date{white-space:nowrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}button{background:#151d27;color:#c7d0dd;border:1px solid #2a3a4d;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}button.on{background:#e8edf3;color:#0b0f14}
+footer{color:#93a1b5;font-size:12px;text-align:center;padding:20px}canvas{width:100%;height:220px;background:#151d27;border-radius:16px;box-shadow:none}
+.scroll{overflow-x:auto;background:#151d27;border-radius:16px;padding:6px 10px;box-shadow:none}
+.rulegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.rulecard{background:#151d27;border-radius:16px;padding:12px;box-shadow:none}
+.ric{font-size:20px}.rt{font-size:15px;font-weight:700;margin:4px 0 2px}.rd{font-size:12px;line-height:1.45;color:#93a1b5}
 .ksub{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;white-space:nowrap;color:#7a8799}.ksub .dot{width:7px;height:7px;border-radius:50%}.pos-dot{background:#159947}.neg-dot{background:#e02b20}.ksub .sep{opacity:.5}
-.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.hcell{border-radius:10px;padding:8px 2px;text-align:center;cursor:pointer}.hd{font-size:11px;opacity:.85}.hv{font-size:13px;font-weight:700;margin-top:2px;white-space:nowrap}.hcell.on{outline:2px solid #17233b}.heatnote{font-size:12px;color:#93a1b5;margin-top:8px}
-.badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.badge{font-size:12px;padding:4px 12px;border-radius:999px;color:#5b6b82;background:#e8edf3;white-space:nowrap}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.hcell{border-radius:10px;padding:8px 2px;text-align:center;cursor:pointer}.hd{font-size:11px;opacity:.85}.hv{font-size:13px;font-weight:700;margin-top:2px;white-space:nowrap}.hcell.on{outline:2px solid #e8edf3}.heatnote{font-size:12px;color:#93a1b5;margin-top:8px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.badge{font-size:12px;padding:4px 12px;border-radius:999px;color:#c7d0dd;background:#1a2432;white-space:nowrap}
 @media(max-width:480px){.hero{font-size:52px}.net{font-size:34px}.capgrid{font-size:14px}}</style></head><body>
 <header><div class="brand"><img class="avatar" src="avatar.svg" alt="Sosa 头像"><h1>Sosa Trading</h1></div>
 <div class="herolab">总已实现盈亏 USD <span class="datepill">实盘开始 2026-12-11</span><span class="datepill">更新 2026-12-24</span></div>
@@ -37,10 +37,10 @@ footer{color:#93a1b5;font-size:12px;text-align:center;padding:20px}canvas{width:
 <div class="grid" id="kpis"></div>
 <h2>当前持仓</h2><div class="secsub">3 仓做多 · 已落袋一半 · 实时浮盈每 60 秒刷新</div>
 <div class="grid">
-<div class="card"><div class="k">ETH 多 0.50</div><div class="v pos" id="ethpnl">+19.86</div><div style="font-size:13px;color:#5b6b82;line-height:1.8">均价 1511.36<br>现价 <span id="ethprice">1551.10</span> · <span id="ethpct">+2.63%</span></div></div>
-<div class="card"><div class="k">BTC 多 0.011</div><div class="v pos" id="btcpnl">+7.69</div><div style="font-size:13px;color:#5b6b82;line-height:1.8">均价 47,120.0<br>现价 <span id="btcprice">47819.00</span> · <span id="btcpct">+1.48%</span></div></div>
-<div class="card"><div class="k">BNB 多 1.32</div><div class="v pos" id="bnbpnl">+7.71</div><div style="font-size:13px;color:#5b6b82;line-height:1.8">均价 453.82<br>现价 <span id="bnbprice">459.67</span> · <span id="bnbpct">+1.29%</span></div></div>
-<div class="card"><div class="k">总浮盈 / 回撤地板</div><div class="v pos" id="totalpnl">+35.26</div><div style="font-size:13px;color:#5b6b82;line-height:1.8">地板 4,850<br><span id="posasof">截图 2026-12-24 15:51 · 平仓价近似待核对</span></div></div>
+<div class="card"><div class="k">ETH 多 0.50</div><div class="v pos" id="ethpnl">+19.86</div><div style="font-size:13px;color:#93a1b5;line-height:1.8">均价 1511.36<br>现价 <span id="ethprice">1551.10</span> · <span id="ethpct">+2.63%</span></div></div>
+<div class="card"><div class="k">BTC 多 0.011</div><div class="v pos" id="btcpnl">+7.69</div><div style="font-size:13px;color:#93a1b5;line-height:1.8">均价 47,120.0<br>现价 <span id="btcprice">47819.00</span> · <span id="btcpct">+1.48%</span></div></div>
+<div class="card"><div class="k">BNB 多 1.32</div><div class="v pos" id="bnbpnl">+7.71</div><div style="font-size:13px;color:#93a1b5;line-height:1.8">均价 453.82<br>现价 <span id="bnbprice">459.67</span> · <span id="bnbpct">+1.29%</span></div></div>
+<div class="card"><div class="k">总浮盈 / 回撤地板</div><div class="v pos" id="totalpnl">+35.26</div><div style="font-size:13px;color:#93a1b5;line-height:1.8">地板 4,850<br><span id="posasof">截图 2026-12-24 15:51 · 平仓价近似待核对</span></div></div>
 </div>
 <script>
 const POS=[{id:'eth',cg:'ethereum',entry:1511.36,qty:0.5},{id:'btc',cg:'bitcoin',entry:47120.0,qty:0.011},{id:'bnb',cg:'binancecoin',entry:453.82,qty:1.32}];
@@ -77,7 +77,7 @@ bars('bydir',{做多:s.by_direction.long,做空:s.by_direction.short});
 let cum=0;const pts=D.closed.map(c=>cum+=c.pnl);const cv=document.getElementById('curve'),ctx=cv.getContext('2d');
 const W=cv.width,H=cv.height,pad=30,mn=Math.min(0,...pts),mx=Math.max(...pts);
 const X=i=>pad+i/(pts.length-1)*(W-2*pad),Y=v=>H-pad-(v-mn)/(mx-mn)*(H-2*pad);
-ctx.strokeStyle='#e8edf3';ctx.beginPath();ctx.moveTo(pad,Y(0));ctx.lineTo(W-pad,Y(0));ctx.stroke();
+ctx.strokeStyle='#223041';ctx.beginPath();ctx.moveTo(pad,Y(0));ctx.lineTo(W-pad,Y(0));ctx.stroke();
 ctx.strokeStyle='#159947';ctx.lineWidth=2.5;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(i),Y(p)):ctx.moveTo(X(i),Y(p)));ctx.stroke();
 ctx.fillStyle='#7a8799';ctx.font='13px sans-serif';ctx.fillText('最高 $'+mx.toFixed(0),pad,18);ctx.fillText('最低 $'+mn.toFixed(0),pad,H-8);ctx.fillText(D.closed[0].date,pad,H-24);const lastDate=D.closed[D.closed.length-1].date;ctx.fillText(lastDate,W-pad-ctx.measureText(lastDate).width,H-24);
 // table + filters
@@ -105,7 +105,7 @@ const c=document.getElementById('kcanvas'),x=c.getContext('2d');x.clearRect(0,0,
 let hi=Math.max(...win.map(r=>r[2])),lo=Math.min(...win.map(r=>r[3]));const pad=(hi-lo)*0.08;hi+=pad;lo-=pad;
 const W=c.width,H=c.height,L=8,R=64,T=14,B=26,cw=(W-L-R)/win.length;
 const Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
-x.strokeStyle='#e8edf3';x.fillStyle='#7a8799';x.font='11px sans-serif';
+x.strokeStyle='#223041';x.fillStyle='#7a8799';x.font='11px sans-serif';
 for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Y(v);x.beginPath();x.moveTo(L,y);x.lineTo(W-R,y);x.stroke();x.fillText(v>=100?v.toFixed(0):v.toFixed(2),W-R+6,y+4)}
 win.forEach((r,i)=>{const cx=L+cw*(i+0.5),up=r[4]>=r[1];x.strokeStyle=x.fillStyle=up?'#159947':'#e02b20';x.beginPath();x.moveTo(cx,Y(r[2]));x.lineTo(cx,Y(r[3]));x.stroke();const y1=Y(Math.max(r[1],r[4])),y2=Y(Math.min(r[1],r[4]));x.fillRect(cx-Math.max(1,cw*0.32),y1,Math.max(2,cw*0.64),Math.max(1,y2-y1));
 if(new Date(r[0]*1000+8*3600*1000).getUTCHours()===0){x.fillStyle='#93a1b5';x.fillText(fmtTs(r[0]).slice(0,5),cx-14,H-8)}});
