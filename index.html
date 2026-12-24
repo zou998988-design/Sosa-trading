@@ -15,6 +15,12 @@ footer{color:#63798a;font-size:12px;text-align:center;padding:20px}canvas{width:
 <header><div class="brand"><img class="avatar" src="avatar.svg" alt="Sosa 头像"><div><h1>Sosa <span>Trading</span></h1><div class="sub">交易复盘体系 · 111 笔成交</div></div></div><div class="badges"><span class="badge">2026-12-11 → 12-24</span><span class="badge">更新 12-24</span></div></header>
 <main>
 <div class="grid" id="kpis"></div>
+<h2>本金与净值</h2><div class="grid">
+<div class="card" style="border-color:#6b5316"><div class="k">本金</div><div class="v" style="color:#f0b90b">5,000</div><div class="ksub">USD</div></div>
+<div class="card"><div class="k">累计盈亏</div><div class="v pos" id="capcum">+571.10</div><div class="ksub">收益率 <span class="pos" id="capret">+11.42%</span></div></div>
+<div class="card"><div class="k">当前净值估算</div><div class="v" id="capnet">5,606.36</div><div class="ksub">本金+累计+浮盈</div></div>
+<div class="card"><div class="k">距 4,850 地板缓冲</div><div class="v pos" id="capbuf">+756.36</div><div class="ksub">实时浮盈刷新</div></div>
+</div>
 <h2>当前持仓</h2><div class="secsub">3 仓做多 · 已落袋一半 · 实时浮盈每 60 秒刷新</div>
 <div class="grid">
 <div class="card"><div class="k">ETH 多 0.50</div><div class="v pos" id="ethpnl">+19.86</div><div style="font-size:13px;color:#b9c9d6;line-height:1.8">均价 1511.36<br>现价 <span id="ethprice">1551.10</span> · <span id="ethpct">+2.63%</span></div></div>
@@ -24,7 +30,7 @@ footer{color:#63798a;font-size:12px;text-align:center;padding:20px}canvas{width:
 </div>
 <script>
 const POS=[{id:'eth',cg:'ethereum',entry:1511.36,qty:0.5},{id:'btc',cg:'bitcoin',entry:47120.0,qty:0.011},{id:'bnb',cg:'binancecoin',entry:453.82,qty:1.32}];
-async function refreshPos(){try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=ethereum,bitcoin,binancecoin&vs_currencies=usd');const j=await r.json();let total=0;for(const p of POS){const px=j[p.cg].usd;const pnl=(px-p.entry)*p.qty;const pct=(px/p.entry-1)*100;total+=pnl;const e=document.getElementById(p.id+'pnl');e.textContent=(pnl>=0?'+':'')+pnl.toFixed(2);e.className='v '+(pnl>=0?'pos':'neg');document.getElementById(p.id+'price').textContent=px.toFixed(2);document.getElementById(p.id+'pct').textContent=(pct>=0?'+':'')+pct.toFixed(2)+'%';}const t=document.getElementById('totalpnl');t.textContent=(total>=0?'+':'')+total.toFixed(2);t.className='v '+(total>=0?'pos':'neg');document.getElementById('posasof').textContent='实时更新 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});}catch(e){}}
+async function refreshPos(){try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=ethereum,bitcoin,binancecoin&vs_currencies=usd');const j=await r.json();let total=0;for(const p of POS){const px=j[p.cg].usd;const pnl=(px-p.entry)*p.qty;const pct=(px/p.entry-1)*100;total+=pnl;const e=document.getElementById(p.id+'pnl');e.textContent=(pnl>=0?'+':'')+pnl.toFixed(2);e.className='v '+(pnl>=0?'pos':'neg');document.getElementById(p.id+'price').textContent=px.toFixed(2);document.getElementById(p.id+'pct').textContent=(pct>=0?'+':'')+pct.toFixed(2)+'%';}const t=document.getElementById('totalpnl');t.textContent=(total>=0?'+':'')+total.toFixed(2);t.className='v '+(total>=0?'pos':'neg');const net=5000+571.10+total;document.getElementById('capnet').textContent=net.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const buf=net-4850;const be=document.getElementById('capbuf');be.textContent=(buf>=0?'+':'')+buf.toFixed(2);be.className='v '+(buf>=0?'pos':'neg');document.getElementById('posasof').textContent='实时更新 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});}catch(e){}}
 refreshPos();setInterval(refreshPos,60000);
 </script>
 <h2>累计已实现盈亏曲线</h2><canvas id="curve" width="920" height="220"></canvas>
